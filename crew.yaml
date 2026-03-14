@@ -1,0 +1,19 @@
+
+name: student_group_allocation
+description: Agentic workflow allocating students to projects using deterministic optimisation and AI evaluation.
+
+agents:
+  - goal_interpreter
+  - data_loader
+  - allocation_agent
+  - critic_agent
+  - reporting_agent
+
+tasks:
+  - interpret_goal
+  - load_data
+  - run_allocator
+  - evaluate_allocation
+  - generate_report
+
+process: sequential

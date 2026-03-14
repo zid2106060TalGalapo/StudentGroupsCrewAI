@@ -1,0 +1,31 @@
+
+interpret_goal:
+  description: |
+    Convert the teacher's natural language instruction into optimisation weights:
+    preference_weight, fairness_weight, size_weight, search_iterations.
+  expected_output: JSON with optimisation weights
+  agent: goal_interpreter
+
+load_data:
+  description: |
+    Load students.csv and projects.json for allocation.
+  expected_output: structured student and project data
+  agent: data_loader
+
+run_allocator:
+  description: |
+    Run the deterministic allocator tool to create student groups.
+  expected_output: student group assignments
+  agent: allocation_agent
+
+evaluate_allocation:
+  description: |
+    Evaluate allocation fairness, preference satisfaction and project difficulty.
+  expected_output: evaluation feedback
+  agent: critic_agent
+
+generate_report:
+  description: |
+    Generate a teacher report summarizing allocation results.
+  expected_output: allocation summary report
+  agent: reporting_agent
